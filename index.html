@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Weathervaning of a Sterndrive Autonomous Surface Vessel Under Gear Shift Dwell</title>
+<meta name="description" content="Dwell constrained robust invariant sets (DC-RIS) for safe weathervaning of an 8 m sterndrive ASV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans&display=swap" rel="stylesheet">
+<style>
+  :root { --strong: #363636; --text: #4a4a4a; --muted: #6b6b6b; --line: #e6e6e6; --blue: #209cee; --dcris: #2a78d6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans", "Segoe UI", -apple-system, Arial, sans-serif; color: var(--text);
+         background: #fff; font-size: 17px; line-height: 1.6; }
+  .gs { font-family: "Google Sans", "Noto Sans", "Segoe UI", Arial, sans-serif; }
+  img, video { width: 100%; height: auto; display: block; }
+
+  /* containers: text at the width of the reference template, media wider */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .media { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .wide { max-width: 1480px; margin: 0 auto; padding: 0 24px; }
+
+  /* title block */
+  .hero { padding: 72px 0 36px; text-align: center; }
+  .hero h1 { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-weight: 600; color: var(--strong);
+             font-size: 3.1rem; line-height: 1.2; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .authors { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-size: 1.35rem; margin: 30px 0 4px; }
+  .authors span { color: var(--blue); }
+  .affil { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-size: 1.15rem; color: var(--strong); margin: 4px 0; }
+  .corr { font-size: 0.95rem; color: var(--muted); margin: 6px 0 0; }
+
+  /* teaser */
+  .teaser { padding: 12px 0 8px; }
+  .teaser video { border-radius: 10px; }
+  .subtitle { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; text-align: center; color: var(--text);
+              font-size: 1.2rem; margin: 14px 0 0; }
+
+  /* sections */
+  section { padding: 64px 0 8px; }
+  h2 { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-weight: 600; color: var(--strong);
+       font-size: 2rem; text-align: center; margin: 0 0 28px; }
+  .abstract { text-align: justify; hyphens: auto; }
+  figure { margin: 0 0 40px; }
+  figure img { border-radius: 10px; }
+  figure .subtitle { font-size: 1.05rem; color: var(--muted); }
+  .rounded { border-radius: 10px; }
+  .muted { color: var(--muted); text-align: center; margin: 0 0 8px; }
+
+  /* field runs */
+  .runrow { margin: 44px 0 14px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .runrow h3 { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-size: 1.45rem; font-weight: 600;
+               color: var(--strong); margin: 0; }
+  .button { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; font-size: 0.95rem; color: #fff;
+            background: var(--strong); border: 0; border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+  .button:hover { background: #222; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .trio video, .single video { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .single { width: min(720px, 72vh, 100%); margin: 0 auto; }   /* native 720x900, whole frame on screen */
+
+  /* table */
+  .tcap { font-family: "Google Sans", "Noto Sans", Arial, sans-serif; text-align: center; color: var(--strong);
+          font-size: 1.1rem; margin: 56px 0 10px; }
+  table { border-collapse: collapse; margin: 0 auto; font-size: 1rem; color: var(--strong); }
+  th, td { padding: 8px 22px; text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-top: 2px solid var(--strong); border-bottom: 1px solid var(--strong); }
+  tbody tr:last-child td { border-bottom: 2px solid var(--strong); }
+  .prop { font-weight: 700; color: var(--dcris); }
+  .tnote { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+
+  footer { margin-top: 88px; background: #fafafa; padding: 40px 24px 48px; text-align: center; color: var(--muted);
+           font-size: 0.92rem; }
+  @media (max-width: 760px) {
+    .hero h1 { font-size: 2rem; } .authors { font-size: 1.15rem; } .affil { font-size: 1rem; }
+    .trio { grid-template-columns: 1fr; } section { padding-top: 44px; } h2 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Safe Weathervaning of a Sterndrive Autonomous Surface Vessel Under Gear Shift Dwell</h1>
+  <p class="authors"><span>Kiyong Park</span> and <span>Jinwhan Kim</span><sup>&#9993;</sup></p>
+  <p class="affil">Dept. of Mechanical Engineering, KAIST, Daejeon, Republic of Korea</p>
+  <p class="corr">&#9993; Corresponding author: Jinwhan Kim</p>
+</div>
+
+<div class="teaser media">
+  <video controls muted playsinline preload="metadata" poster="assets/posters/drone_dcris.jpg?v=trail">
+    <source src="videos/drone_dcris.mp4?v=trail" type="video/mp4">
+  </video>
+  <p class="subtitle">Field experiment of DC-RIS, drone view</p>
+</div>
+
+<section>
+  <div class="container">
+    <h2>Abstract</h2>
+    <p class="abstract">This article presents a dwell constrained robust invariant set (DC-RIS) framework for safe weathervaning control of an autonomous surface vessel (ASV) with a diesel engine and a sterndrive. Such an ASV is underactuated, so weathervaning control holds it inside a region around the setpoint while its heading turns freely. Since the diesel engine cannot reverse its rotation, reversing the thrust requires a gear shift through neutral. In gear, the idling engine produces a minimum thrust, so smaller thrust is unavailable. Furthermore, each shift locks the gear for a minimum dwell that protects the gearbox. During the lock, thrust cannot be reversed, and in neutral the ASV has neither thrust nor steering under wind and current. No safety method accounts for such a lock on the full maneuvering model of a vessel under disturbances. DC-RIS applies Hamilton Jacobi reachability to a state augmented with the gear and its remaining lock time. The dwell constrained safety value is learned by adversarial reinforcement learning with legality masking and a target that unrolls the simulator over the dwell. In simulations and full scale field experiments on an 8 m ASV, DC-RIS kept the ASV inside the keep in circle, whereas the baselines left it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="media">
+    <h2>System design</h2>
+    <figure>
+      <img src="assets/figures/fig_framework.png" alt="Overall framework of DC-RIS with offline training and online deployment.">
+      <p class="subtitle">Offline training and online deployment</p>
+    </figure>
+    <figure>
+      <img src="assets/figures/fig_vessel.png" alt="The 8 m ASV with its sensors and the control hardware.">
+      <p class="subtitle">The 8 m ASV and its control hardware</p>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="media">
+    <h2>Learned RIS</h2>
+    <video class="rounded" controls muted playsinline preload="metadata" poster="assets/posters/learned_ris.jpg">
+      <source src="videos/learned_ris.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section>
+  <div class="wide">
+    <h2>Field experiment</h2>
+    <p class="muted">Off Jeongok Port, Korea, on one day. Mean wind 2.0 to 3.2 m/s from the south to southeast, tidal current 0.1 to 0.25 m/s, keep in circle 4 m.<br>Replays of the onboard logs at 3&times; speed.</p>
+
+    <div class="runrow"><h3>Run 1</h3><button class="button" data-row="1">&#9654; Play together</button></div>
+    <div class="trio">
+      <video data-row="1" controls muted playsinline preload="metadata" poster="assets/posters/PID_run1.jpg"><source src="videos/PID_run1.mp4" type="video/mp4"></video>
+      <video data-row="1" controls muted playsinline preload="metadata" poster="assets/posters/CIA-MPC_run1.jpg"><source src="videos/CIA-MPC_run1.mp4" type="video/mp4"></video>
+      <video data-row="1" controls muted playsinline preload="metadata" poster="assets/posters/DC-RIS_run1.jpg"><source src="videos/DC-RIS_run1.mp4" type="video/mp4"></video>
+    </div>
+    <div class="runrow"><h3>Run 2</h3><button class="button" data-row="2">&#9654; Play together</button></div>
+    <div class="trio">
+      <video data-row="2" controls muted playsinline preload="metadata" poster="assets/posters/PID_run2.jpg"><source src="videos/PID_run2.mp4" type="video/mp4"></video>
+      <video data-row="2" controls muted playsinline preload="metadata" poster="assets/posters/CIA-MPC_run2.jpg"><source src="videos/CIA-MPC_run2.mp4" type="video/mp4"></video>
+      <video data-row="2" controls muted playsinline preload="metadata" poster="assets/posters/DC-RIS_run2.jpg"><source src="videos/DC-RIS_run2.mp4" type="video/mp4"></video>
+    </div>
+    <div class="runrow"><h3>Run 3</h3><button class="button" data-row="3">&#9654; Play together</button></div>
+    <div class="trio">
+      <video data-row="3" controls muted playsinline preload="metadata" poster="assets/posters/PID_run3.jpg"><source src="videos/PID_run3.mp4" type="video/mp4"></video>
+      <video data-row="3" controls muted playsinline preload="metadata" poster="assets/posters/CIA-MPC_run3.jpg"><source src="videos/CIA-MPC_run3.mp4" type="video/mp4"></video>
+      <video data-row="3" controls muted playsinline preload="metadata" poster="assets/posters/DC-RIS_run3.jpg"><source src="videos/DC-RIS_run3.mp4" type="video/mp4"></video>
+    </div>
+
+    <p class="tcap">Table VII. Field metrics over the designated runs</p>
+    <table>
+      <thead><tr><th>Metric</th><th>PID</th><th>CIA-MPC</th><th class="prop">DC-RIS</th></tr></thead>
+      <tbody>
+        <tr><td>RMS distance (m)</td><td>3.39</td><td>1.85</td><td class="prop">1.75</td></tr>
+        <tr><td>Max distance, mean (m)</td><td>5.95</td><td>4.21</td><td class="prop">3.03</td></tr>
+        <tr><td>Max distance, largest (m)</td><td>6.01</td><td>4.56</td><td class="prop">3.15</td></tr>
+        <tr><td>Time outside the circle (%)</td><td>29.7</td><td>1.3</td><td class="prop">0.0</td></tr>
+        <tr><td>Calculation time, mean (ms)</td><td>0.5</td><td>90.6</td><td class="prop">6.0</td></tr>
+        <tr><td>Calculation time, max (ms)</td><td>1.3</td><td>204.5</td><td class="prop">17.4</td></tr>
+      </tbody>
+    </table>
+    <p class="tnote">Time weighted over the first 300 s of each run, with the keep in circle of 4 m.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>17 minutes of station keeping</h2>
+    <p class="muted">One DC-RIS run and the drift after the controller is switched off.<br>Replay of the onboard log at 3&times; speed.</p>
+    <div class="single">
+      <video controls muted playsinline preload="metadata" poster="assets/posters/DC-RIS_long.jpg?v=sft"><source src="videos/DC-RIS_long.mp4?v=sft" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
+
+<footer>Field run videos are replays of the onboard logs. The drone video and the 17 min run are from a separate field trial.</footer>
+
+<script>
+  document.querySelectorAll('.runrow .button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var vids = document.querySelectorAll('video[data-row="' + b.dataset.row + '"]');
+      vids.forEach(function (v) { v.pause(); v.currentTime = 0; });
+      vids.forEach(function (v) { v.play(); });
+    });
+  });
+</script>
+</body>
+</html>
